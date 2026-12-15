@@ -1255,7 +1255,7 @@ const RecordsScreen: React.FC<RecordsScreenProps> = ({ navigation }) => {
           <View style={styles.loadingMore}>
             <ActivityIndicator size="small" color={colors.accent} />
           </View>
-        ) : null
+        ) : undefined
       }
       renderItem={({ item: section }) => (
         <View style={styles.dayGroup}>

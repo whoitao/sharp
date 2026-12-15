@@ -473,8 +473,8 @@ const NotificationsScreen: React.FC<NotificationsScreenProps> = ({ navigation })
             paddingBottom: 24 * spacing,
           },
         ]}
-        ListHeaderComponent={listHeader}
-        ListEmptyComponent={listEmpty}
+        ListHeaderComponent={listHeader ?? undefined}
+        ListEmptyComponent={listEmpty ?? undefined}
         ListFooterComponent={
           loadingMore ? (
             <View style={{ paddingVertical: 12 * spacing, alignItems: 'center' }}>
@@ -486,7 +486,7 @@ const NotificationsScreen: React.FC<NotificationsScreenProps> = ({ navigation })
                 {t.notificationsLoadMore}
               </Text>
             </View>
-          ) : null
+          ) : undefined
         }
         refreshControl={
           <RefreshControl

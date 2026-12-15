@@ -70,8 +70,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   // 这里不用 Platform 硬分支，而是把「原值」和「原值 + headerHeight」都作为候选，
   // 取落在 header 带内的那个（见 resolveHeaderY），两端语义都能覆盖。
   const headerHeight = useHeaderHeight();
-  const bellRef = useRef<View>(null);
-  const streakRef = useRef<View>(null);
+  const bellRef = useRef<React.ComponentRef<typeof View>>(null);
+  const streakRef = useRef<React.ComponentRef<typeof View>>(null);
   // header 两端自带的留白各端不同（iOS 26 玻璃按钮更贴边），
   // 实测铃铛左边缘、连续天数右边缘与内容准线的差值再用 margin 补回，不靠出血对齐
   const [bellLeftGap, setBellLeftGap] = useState(0);
@@ -140,7 +140,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   // 否则会按外沿对齐、文字反而缩进去一截
   const measureEdgeGap = useCallback(
     (
-      ref: React.RefObject<View | null>,
+      ref: React.RefObject<React.ComponentRef<typeof View> | null>,
       side: 'left' | 'right',
       setGap: React.Dispatch<React.SetStateAction<number>>,
       bleed = 0,

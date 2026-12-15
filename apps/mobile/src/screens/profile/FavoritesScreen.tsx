@@ -518,8 +518,8 @@ const FavoritesScreen: React.FC = () => {
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         contentContainerStyle={contentContainerStyle}
-        ListHeaderComponent={items.length > 0 ? listHeader : null}
-        ListEmptyComponent={listEmptyComponent}
+        ListHeaderComponent={items.length > 0 ? listHeader : undefined}
+        ListEmptyComponent={listEmptyComponent ?? undefined}
         ListFooterComponent={
           loadingMore ? (
             <View style={{ paddingVertical: 12 * spacing, alignItems: 'center' }}>
@@ -529,7 +529,7 @@ const FavoritesScreen: React.FC = () => {
             <View style={{ paddingVertical: 12 * spacing, alignItems: 'center' }}>
               <Text style={{ color: colors.textTertiary, fontSize: 12 * font }}>{t.favoritesLoadMore}</Text>
             </View>
-          ) : null
+          ) : undefined
         }
         refreshControl={refreshControl}
         onEndReached={onEndReached}

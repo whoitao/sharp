@@ -329,17 +329,23 @@ async function ensureKP(
   name: string,
   sortOrder: number,
 ) {
-  const upserted = await prisma.knowledgePoint.upsert({
+  const existing = await prisma.knowledgePoint.findFirst({
     where: {
-      stageId_subjectId_parentId_name: {
-        stageId: BigInt(STAGE_PRIMARY),
-        subjectId: BigInt(SUBJECT_CN),
-        parentId,
-        name,
-      },
+      stageId: BigInt(STAGE_PRIMARY),
+      subjectId: BigInt(SUBJECT_CN),
+      parentId,
+      name,
     },
-    update: { sortOrder },
-    create: {
+  });
+  if (existing) {
+    const updated = await prisma.knowledgePoint.update({
+      where: { id: existing.id },
+      data: { sortOrder },
+    });
+    return updated.id;
+  }
+  const created = await prisma.knowledgePoint.create({
+    data: {
       name,
       parentId,
       subjectId: BigInt(SUBJECT_CN),
@@ -347,7 +353,7 @@ async function ensureKP(
       sortOrder,
     },
   });
-  return upserted.id;
+  return created.id;
 }
 
 async function seedChapters(

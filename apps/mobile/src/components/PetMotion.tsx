@@ -621,7 +621,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   layer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   lottie: {
     width: '100%',

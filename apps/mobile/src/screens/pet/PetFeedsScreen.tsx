@@ -67,7 +67,7 @@ const PetFeedsScreen: React.FC = () => {
         </Text>
       }
       ListFooterComponent={
-        loadingMore ? <ActivityIndicator color={colors.accent} style={{ marginTop: 12 * spacing }} /> : null
+        loadingMore ? <ActivityIndicator color={colors.accent} style={{ marginTop: 12 * spacing }} /> : undefined
       }
       renderItem={({ item }) => (
         <View

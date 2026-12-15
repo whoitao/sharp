@@ -296,7 +296,7 @@ const KnowledgeUnitsScreen: React.FC<KnowledgeUnitsScreenProps> = ({ navigation,
             styles.list,
             { padding: 16 * spacing, paddingTop: 8 * spacing, paddingBottom: 12 * spacing },
           ]}
-          ListHeaderComponent={listHeader}
+          ListHeaderComponent={listHeader ?? undefined}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.accent} />
           }
@@ -312,7 +312,7 @@ const KnowledgeUnitsScreen: React.FC<KnowledgeUnitsScreenProps> = ({ navigation,
           ListFooterComponent={
             loadingMore ? (
               <ActivityIndicator style={{ paddingVertical: 12 * spacing }} color={colors.accent} />
-            ) : null
+            ) : undefined
           }
         />
       )}
