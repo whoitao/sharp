@@ -329,7 +329,7 @@ const PetScreen: React.FC<PetScreenProps> = ({ navigation }) => {
           <View
             pointerEvents="none"
             style={[
-              StyleSheet.absoluteFillObject,
+              StyleSheet.absoluteFill,
               styles.stageDash,
               { borderColor: colors.accent, borderRadius: 16 * radius, opacity: 0.45 },
             ]}

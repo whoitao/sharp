@@ -58,7 +58,7 @@ async function main() {
 
   // 1. 教材
   let textbookCount = 0;
-  const textbookIds: Record<number, number> = {};
+  const textbookIds: Record<number, bigint> = {};
   for (const book of BOOKS) {
     const tb = await prisma.textbook.upsert({
       where: {

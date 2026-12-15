@@ -225,7 +225,7 @@ const FeedbackRichEditor = forwardRef<FeedbackRichEditorHandle, FeedbackRichEdit
   ({ onChange, height }, ref) => {
     const { colors } = useTheme();
     const { t } = useTranslation();
-    const webRef = useRef<WebView>(null);
+    const webRef = useRef<WebView<{}>>(null);
     const htmlRef = useRef('');
     const pendingResolveRef = useRef<((html: string) => void) | null>(null);
     const [uploading, setUploading] = useState(false);
@@ -428,7 +428,7 @@ const FeedbackRichEditor = forwardRef<FeedbackRichEditorHandle, FeedbackRichEdit
             )}
           </TouchableOpacity>
         </View>
-        <WebView
+        <WebView<{}>
           ref={webRef}
           source={{ html: documentHtml }}
           style={styles.webview}

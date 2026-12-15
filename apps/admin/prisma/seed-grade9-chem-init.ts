@@ -85,7 +85,7 @@ const BOOKS: { semester: number; name: string; units: { name: string; lessons: s
 async function main() {
   // 1. 化学 L1 知识点（若无则建）
   let l1Count = 0;
-  const l1Ids: Record<string, string> = {};
+  const l1Ids: Record<string, bigint> = {};
   for (const name of L1_KPS) {
     const found = await prisma.knowledgePoint.findFirst({
       where: { subjectId: SUBJECT_ID, stageId: STAGE_ID, parentId: null, name },
@@ -114,7 +114,7 @@ async function main() {
       where: { parentId },
       _max: { sortOrder: true },
     });
-    let sort = (maxSort._max.sortOrder ?? 0) + 1;
+    let sort = (maxSort._max?.sortOrder ?? 0) + 1;
     for (const name of group.names) {
       const exists = await prisma.knowledgePoint.findFirst({
         where: { subjectId: SUBJECT_ID, stageId: STAGE_ID, parentId, name },
@@ -133,7 +133,7 @@ async function main() {
 
   // 3. 教材
   let textbookCount = 0;
-  const textbookIds: Record<number, number> = {};
+  const textbookIds: Record<number, bigint> = {};
   for (const book of BOOKS) {
     const tb = await prisma.textbook.upsert({
       where: {

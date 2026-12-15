@@ -94,7 +94,7 @@ const ScopeSelector = forwardRef<ScopeSelectorHandle, ScopeSelectorProps>(({
 
   const [visible, setVisible] = useState(false);
   // 胶囊节点：首次引导需要在窗口坐标系里测量它的位置
-  const capsuleRef = useRef<View>(null);
+  const capsuleRef = useRef<React.ComponentRef<typeof TouchableOpacity>>(null);
   // Web 键盘聚焦时给一点浅色底，弥补去掉描边后的可点提示
   const [capsuleFocused, setCapsuleFocused] = useState(false);
   const [step, setStep] = useState<Step>(1);
@@ -829,7 +829,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(0,0,0,0.4)',
   },
   sheet: {

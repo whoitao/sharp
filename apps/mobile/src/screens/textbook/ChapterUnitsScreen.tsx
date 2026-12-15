@@ -217,7 +217,7 @@ const ChapterUnitsScreen: React.FC<ChapterUnitsScreenProps> = ({ navigation, rou
           styles.list,
           { padding: 16 * spacing, paddingTop: 8 * spacing, paddingBottom: 24 * spacing },
         ]}
-        ListHeaderComponent={listHeader}
+        ListHeaderComponent={listHeader ?? undefined}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.accent} />
         }
@@ -233,7 +233,7 @@ const ChapterUnitsScreen: React.FC<ChapterUnitsScreenProps> = ({ navigation, rou
         ListFooterComponent={
           loadingMore ? (
             <ActivityIndicator style={{ paddingVertical: 12 * spacing }} color={colors.accent} />
-          ) : null
+          ) : undefined
         }
       />
     </View>

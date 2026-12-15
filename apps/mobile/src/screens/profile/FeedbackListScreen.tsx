@@ -322,7 +322,7 @@ const FeedbackListScreen: React.FC<FeedbackListScreenProps> = ({ navigation }) =
               </Text>
             )}
           </TouchableOpacity>
-        ) : null
+        ) : undefined
       }
       onEndReachedThreshold={0.3}
       onEndReached={() => {
