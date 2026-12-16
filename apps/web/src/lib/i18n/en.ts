@@ -697,6 +697,73 @@ export const en = {
     footerA: "Made with",
     footerB: "by the Sharp team",
   },
+  privacy: {
+    title: "Privacy Policy",
+    subtitle: "How we collect, use and protect your information",
+    updated: "Last updated: December 16, 2026",
+    intro:
+      "This policy explains what information Sharp collects when you use our website, mobile apps and related services, and how we use and protect it.",
+    sections: [
+      {
+        title: "1. Scope",
+        body: [
+          "This policy applies to the Sharp website, the iOS and Android apps, and the learning services they provide. It does not cover third-party sites linked from our pages.",
+        ],
+      },
+      {
+        title: "2. Information We Collect",
+        body: ["We only collect information needed to run the learning service:"],
+        list: [
+          "Account information: username, password (stored only as a salted hash), optional email or phone number, and avatar.",
+          "Learning data: selected stage, grade, subject, textbook and chapters, answers, accuracy, mistakes, favorites, and pet progress.",
+          "Device and log data: browser type, operating system, access time, IP address and error logs.",
+          "Content you submit: feedback text, screenshots, and images uploaded through the editor.",
+        ],
+      },
+      {
+        title: "3. How We Use Information",
+        body: [
+          "We use the information above to provide and maintain the service, sync your progress across devices, generate learning statistics, keep accounts and content secure, respond to feedback, and improve the product. We do not sell personal information.",
+        ],
+      },
+      {
+        title: "4. Storage and Security",
+        body: [
+          "Account and learning data are stored in cloud databases and object storage. Data in transit is protected with HTTPS, access is limited to what each role needs, and administrative actions are governed by permissions.",
+        ],
+      },
+      {
+        title: "5. Cookies and Local Storage",
+        body: [
+          "We use a session cookie to keep you signed in, and store preferences such as language and theme in your browser. You can clear them at any time in your browser settings; clearing the session cookie signs you out.",
+        ],
+      },
+      {
+        title: "6. Minors",
+        body: [
+          "Sharp serves K12 learners. Younger students should use the service with the guidance of a guardian, who may contact us to review or delete the student's information.",
+        ],
+      },
+      {
+        title: "7. Your Rights",
+        body: [
+          "You can view and update your profile, change your password, or request deletion of your account and related data. You may also contact us to access, correct or export your data, or to withdraw consent.",
+        ],
+      },
+      {
+        title: "8. Changes to This Policy",
+        body: [
+          "If this policy changes materially, we will announce the update on the site. Continued use after the update means you accept the revised policy.",
+        ],
+      },
+      {
+        title: "9. Contact",
+        body: [
+          "For any privacy question or request, reach us through the About page or the GitHub repository.",
+        ],
+      },
+    ],
+  },
   wiki: {
     title: "Wiki",
     toc: "Contents",
